@@ -1,0 +1,28 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @user %>
+
+<div>
+  <%= link_to "Edit this user", edit_user_path(@user) %>
+  |
+  <%= link_to "Back to users", users_path %>
+
+  <%= button_to "Destroy this user", @user, method: :delete %>
+
+  <div>
+    <h2>Articles</h2>
+    <% if @user.articles.any? %>
+      <ul>
+        <% @user.articles.each do |article| %>
+          <li><%= link_to article.title, article_path(article) %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No articles written.</p>
+    <% end %>
+    <p>
+      <%= link_to "Create a new Article", new_article_path(@user) %>
+    </p>
+  </div>
+
+</div>

@@ -1,0 +1,10 @@
+# <%= @article.title %>
+------------------
+<%= @article.subtitle %>
+Written by <%= @article.author.name %> on <%= @article.created_at.strftime("%A, %B %e, %Y") %>
+
+<%= @article.content %>
+
+--- 
+
+Copyright Blog Acme Inc. <%= Date.today.year %>
